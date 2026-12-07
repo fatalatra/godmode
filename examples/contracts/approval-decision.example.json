@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "apd_01JEXAMPLE",
+  "requestId": "capreq_01JEXAMPLE",
+  "decision": "allow-workspace",
+  "decidedBy": {
+    "kind": "user",
+    "id": "user_local",
+    "displayName": "Local user"
+  },
+  "decidedAt": "2026-11-26T00:00:05Z",
+  "operationSummary": "Allow the implementer to modify files inside the task worktree.",
+  "capability": {
+    "id": "fs.write",
+    "scope": {
+      "paths": [
+        "${worktree}/**"
+      ]
+    },
+    "approvalMode": "workspace",
+    "justification": "Modify files inside the task worktree only."
+  },
+  "scope": {
+    "paths": [
+      "${worktree}/**"
+    ]
+  },
+  "reason": "Required for the bounded implementation task.",
+  "evidenceRefs": [],
+  "auditEventId": "aud_01JEXAMPLE",
+  "destructive": false
+}

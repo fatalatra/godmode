@@ -1,0 +1,23 @@
+[package]
+name = "godmode-shell"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "godmode Tauri desktop shell"
+
+[build-dependencies]
+tauri-build = { version = "=2.7.4", features = [] }
+
+[dependencies]
+godmode-app.workspace = true
+godmode-core.workspace = true
+godmode-cost.workspace = true
+godmode-providers.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "=2.12.5", features = [] }
+godmode-api.workspace = true
+godmode-store.workspace = true
+godmode-types.workspace = true
+godmode-git.workspace = true
+tokio.workspace = true

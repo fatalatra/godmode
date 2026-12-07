@@ -1,0 +1,26 @@
+{
+  "eventVersion": 1,
+  "id": "pse_01JEXAMPLERATELIMITUPDATE",
+  "type": "rate_limit_update",
+  "turnId": "turn_01JEXAMPLE",
+  "providerSessionId": "ps_01JEXAMPLE",
+  "sequence": 12,
+  "occurredAt": "2026-11-26T00:03:12Z",
+  "sensitivity": "internal",
+  "provenance": {
+    "source": "provider",
+    "sourceId": "openrouter",
+    "untrustedContent": true
+  },
+  "redaction": {
+    "state": "none",
+    "rulesApplied": []
+  },
+  "payload": {
+    "status": "limited",
+    "scope": "account/model",
+    "retryAfterMs": 1200,
+    "resetAt": "2026-11-26T00:04:00Z",
+    "limit": "requests-per-minute"
+  }
+}

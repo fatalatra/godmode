@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-11-26T00:05:00Z",
+  "projectId": "prj_01JEXAMPLE",
+  "task": {
+    "id": "task_01JEXAMPLE",
+    "threadId": "thr_01JEXAMPLE",
+    "parentTaskId": null,
+    "title": "Implement contract validation",
+    "status": "running",
+    "attempt": 1,
+    "isolationMode": "worktree",
+    "worktree": {
+      "id": "wt_01JEXAMPLE",
+      "path": "/repo.godmode/worktrees/task_01JEXAMPLE",
+      "branch": "godmode/task-01JEXAMPLE",
+      "baseRevision": "0123456789abcdef0123456789abcdef01234567",
+      "status": "active"
+    },
+    "activeWorkerId": "wrk_01JEXAMPLE",
+    "budget": {
+      "hardCapMicroUsd": 500000,
+      "softCapMicroUsd": 250000,
+      "spentMicroUsd": 83000,
+      "costStatus": "estimated"
+    },
+    "createdAt": "2026-11-26T00:01:00Z",
+    "updatedAt": "2026-11-26T00:05:00Z",
+    "version": 4
+  },
+  "worker": {
+    "id": "wrk_01JEXAMPLE",
+    "taskId": "task_01JEXAMPLE",
+    "agentId": "agent_implementer_v1",
+    "parentWorkerId": null,
+    "generation": 1,
+    "status": "running",
+    "leaseExpiresAt": "2026-11-26T00:06:00Z",
+    "heartbeatAt": "2026-11-26T00:04:58Z",
+    "lastMeaningfulProgressAt": "2026-11-26T00:04:40Z",
+    "startedAt": "2026-11-26T00:01:20Z",
+    "finishedAt": null,
+    "exitSummary": null
+  },
+  "activeTurn": {
+    "id": "turn_01JEXAMPLE",
+    "status": "streaming",
+    "providerSessionId": "ps_01JEXAMPLE",
+    "cancellation": {
+      "requested": false,
+      "target": "turn"
+    }
+  },
+  "recovery": {
+    "state": "none",
+    "safeRetry": false
+  }
+}

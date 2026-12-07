@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godmode.dev/schemas/event-envelope/v1",
+  "title": "godmode versioned event envelope v1",
+  "type": "object",
+  "required": [
+    "eventVersion",
+    "id",
+    "aggregateId",
+    "aggregateType",
+    "type",
+    "occurredAt",
+    "payload",
+    "provenance",
+    "sensitivity",
+    "actor"
+  ],
+  "properties": {
+    "eventVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sequence": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+    },
+    "workspaceId": {
+      "type": "string"
+    },
+    "projectId": {
+      "type": "string"
+    },
+    "taskId": {
+      "type": "string"
+    },
+    "workerId": {
+      "type": "string"
+    },
+    "turnId": {
+      "type": "string"
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "causationId": {
+      "type": "string"
+    },
+    "correlationId": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "source",
+        "untrustedContent"
+      ],
+      "properties": {
+        "source": {
+          "enum": [
+            "core",
+            "user",
+            "agent",
+            "worker",
+            "plugin",
+            "mcp",
+            "provider",
+            "target",
+            "system"
+          ]
+        },
+        "sourceId": {
+          "type": "string"
+        },
+        "untrustedContent": {
+          "type": "boolean"
+        },
+        "detail": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "sensitivity": {
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "secret-reference",
+        "untrusted-target"
+      ]
+    },
+    "redaction": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "none",
+            "redacted",
+            "truncated",
+            "unavailable"
+          ]
+        },
+        "rulesApplied": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "aggregateType": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aggregateId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actor": {
+      "type": "object",
+      "required": [
+        "kind",
+        "id"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "user",
+            "agent",
+            "worker",
+            "plugin",
+            "mcp",
+            "system",
+            "coordinator"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "displayName": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true,
+  "description": "Canonical domain/extension envelope. sequence is writer-global local journal order assigned by the store; it is not per-aggregate. aggregateType/aggregateId identify the owning aggregate and actor is the structured acting identity."
+}

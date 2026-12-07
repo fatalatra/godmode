@@ -1,0 +1,352 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godmode.dev/schemas/task-worker-state/v1",
+  "title": "godmode task and worker state snapshot v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "snapshotAt",
+    "projectId",
+    "task"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "snapshotAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "projectId": {
+      "type": "string"
+    },
+    "task": {
+      "type": "object",
+      "required": [
+        "id",
+        "status",
+        "attempt",
+        "isolationMode",
+        "createdAt",
+        "updatedAt",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "threadId": {
+          "type": "string"
+        },
+        "parentTaskId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "queued",
+            "provisioning",
+            "running",
+            "blocked",
+            "review_pending",
+            "changes_requested",
+            "completed",
+            "failed",
+            "cancelled"
+          ]
+        },
+        "blockedReason": {
+          "enum": [
+            "input-needed",
+            "permission-needed",
+            "dependency",
+            "provider",
+            "approval",
+            "budget",
+            "conflict",
+            "recovery"
+          ]
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "isolationMode": {
+          "enum": [
+            "worktree",
+            "readonly",
+            "shared_checked"
+          ]
+        },
+        "worktree": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "id",
+            "path",
+            "branch",
+            "baseRevision",
+            "status"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "branch": {
+              "type": "string"
+            },
+            "baseRevision": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "creating",
+                "active",
+                "quarantined",
+                "removing",
+                "removed",
+                "failed"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "activeWorkerId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "budget": {
+          "type": "object",
+          "properties": {
+            "hardCapMicroUsd": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "softCapMicroUsd": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "spentMicroUsd": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "costStatus": {
+              "enum": [
+                "reported",
+                "estimated",
+                "unknown",
+                "subscription",
+                "quota"
+              ]
+            }
+          },
+          "additionalProperties": true
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "worker": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "id",
+        "taskId",
+        "agentId",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "taskId": {
+          "type": "string"
+        },
+        "agentId": {
+          "type": "string"
+        },
+        "parentWorkerId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "enum": [
+            "created",
+            "starting",
+            "running",
+            "waiting_input",
+            "completing",
+            "stopping",
+            "cancelled",
+            "lost",
+            "failed",
+            "completed"
+          ]
+        },
+        "leaseExpiresAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "heartbeatAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "lastMeaningfulProgressAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "startedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "finishedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "exitSummary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "activeTurn": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "id",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "created",
+            "queued",
+            "streaming",
+            "finalizing",
+            "cancelling",
+            "completed",
+            "failed",
+            "cancelled"
+          ]
+        },
+        "providerSessionId": {
+          "type": "string"
+        },
+        "cancellation": {
+          "type": "object",
+          "properties": {
+            "requested": {
+              "type": "boolean"
+            },
+            "target": {
+              "enum": [
+                "turn",
+                "worker",
+                "task",
+                "project"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            },
+            "requestedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "additionalProperties": false
+        },
+        "cancellationRequested": {
+          "type": "boolean",
+          "description": "True while a cancellation request is being propagated; durable status may be cancelling or the prior in-flight state during transport races."
+        }
+      },
+      "additionalProperties": true
+    },
+    "recovery": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "none",
+            "reconciling",
+            "decision-required",
+            "quarantined"
+          ]
+        },
+        "finding": {
+          "type": "string"
+        },
+        "safeRetry": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

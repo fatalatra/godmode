@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godmode.dev/schemas/skill-frontmatter/v1",
+  "title": "godmode skill frontmatter v1",
+  "description": "Parsed YAML frontmatter for a SKILL.md file. Trust provenance and fingerprint are computed by the loader and must not be self-declared by the skill.",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "name",
+    "version",
+    "description",
+    "triggers",
+    "inputs",
+    "outputs",
+    "requires",
+    "verification",
+    "safeDefaults"
+  ],
+  "properties": {
+    "schema": {
+      "const": "godmode-skill/v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "triggers": {
+      "type": "object",
+      "required": [
+        "manual",
+        "automatic"
+      ],
+      "properties": {
+        "manual": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "automatic": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "inputs": {
+      "type": "object"
+    },
+    "outputs": {
+      "type": "object"
+    },
+    "requires": {
+      "type": "object",
+      "required": [
+        "context",
+        "tools",
+        "capabilities"
+      ],
+      "properties": {
+        "context": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "scope"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^(fs|process|terminal|network|secrets|browser|git|external|provider|mcp|artifact|event|settings|workspace|ui|memory)\\.[a-z0-9]+(\\.[a-z0-9]+)*$"
+              },
+              "scope": {
+                "type": "object",
+                "description": "Structured capability scope. Standard keys are arrays even when empty or singleton. Unknown keys may be preserved for forward compatibility but are not enforced in P0 and never narrow authority.",
+                "properties": {
+                  "paths": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "hosts": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "commands": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "secretRefs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^secret://godmode/"
+                    }
+                  },
+                  "keys": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "accounts": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "tools": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "events": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "panels": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "repositories": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "profiles": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "additionalProperties": true
+              },
+              "approvalMode": {
+                "enum": [
+                  "not-required",
+                  "install",
+                  "once",
+                  "session",
+                  "workspace",
+                  "user"
+                ],
+                "description": "Requested approval persistence/interaction mode. This is a request only: effective authority is the stricter of this declaration and user/workspace/project policy; omission means policy decides."
+              },
+              "justification": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "verification": {
+      "type": "object",
+      "required": [
+        "required",
+        "evidence",
+        "failureMode"
+      ],
+      "properties": {
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "failureMode": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "safeDefaults": {
+      "type": "object",
+      "required": [
+        "readOnlyByDefault",
+        "allowDestructiveOperations",
+        "allowExternalPosts",
+        "allowCredentialUse",
+        "treatTargetOutputAsUntrusted"
+      ],
+      "properties": {
+        "readOnlyByDefault": {
+          "type": "boolean"
+        },
+        "allowDestructiveOperations": {
+          "type": "boolean"
+        },
+        "allowExternalPosts": {
+          "type": "boolean"
+        },
+        "allowCredentialUse": {
+          "type": "boolean"
+        },
+        "treatTargetOutputAsUntrusted": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

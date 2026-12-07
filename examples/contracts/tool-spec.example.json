@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "core.fs.write.replace",
+  "version": 1,
+  "title": "Replace workspace file",
+  "description": "Atomically replace a file when the expected base hash matches the current file.",
+  "executor": {
+    "kind": "core",
+    "lane": "rust-core"
+  },
+  "inputSchema": {
+    "type": "object",
+    "required": [
+      "path",
+      "content",
+      "baseSha256"
+    ],
+    "properties": {
+      "path": {
+        "type": "string"
+      },
+      "content": {
+        "type": "string"
+      },
+      "baseSha256": {
+        "type": "string"
+      },
+      "createParents": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "required": [
+      "changed",
+      "evidenceRef"
+    ],
+    "properties": {
+      "changed": {
+        "type": "boolean"
+      },
+      "evidenceRef": {
+        "type": "string"
+      },
+      "postSha256": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "capabilities": [
+    {
+      "id": "fs.write",
+      "scope": {
+        "paths": [
+          "${worktree}/**"
+        ]
+      },
+      "approvalMode": "workspace",
+      "justification": "Modify files inside the task worktree only."
+    }
+  ],
+  "risk": "write",
+  "sideEffects": [
+    "workspace"
+  ],
+  "approvalMode": "workspace",
+  "timeoutMs": 10000,
+  "cancellation": {
+    "cancellable": true,
+    "graceMs": 500,
+    "partialOutput": "discarded"
+  },
+  "evidence": [
+    "diff",
+    "file-hash",
+    "audit"
+  ],
+  "streaming": {
+    "supported": false,
+    "progressEvents": false,
+    "outputEvents": false
+  }
+}

@@ -1,0 +1,15 @@
+[package]
+name = "godmode-cost"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "token cost and latency accounting"
+
+[dependencies]
+godmode-core.workspace = true
+godmode-types.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+chrono.workspace = true

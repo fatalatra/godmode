@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "kind": "error",
+  "invocationId": "inv_01JEXAMPLEWRITE",
+  "occurredAt": "2026-11-26T00:00:01Z",
+  "error": {
+    "code": "conflict",
+    "kind": "runtime",
+    "message": "The file changed after the caller read it.",
+    "retryable": false,
+    "evidenceRefs": [
+      "ev_01JEXAMPLECURRENTFILE"
+    ],
+    "causedBy": [
+      "filesystem.write.conflict"
+    ]
+  }
+}

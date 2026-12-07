@@ -1,0 +1,27 @@
+{
+  "eventVersion": 1,
+  "id": "pse_01JEXAMPLEMESSAGEDELTA",
+  "type": "message_delta",
+  "turnId": "turn_01JEXAMPLE",
+  "providerSessionId": "ps_01JEXAMPLE",
+  "sequence": 3,
+  "occurredAt": "2026-11-26T00:03:12Z",
+  "sensitivity": "confidential",
+  "provenance": {
+    "source": "provider",
+    "sourceId": "openrouter",
+    "untrustedContent": true
+  },
+  "redaction": {
+    "state": "none",
+    "rulesApplied": []
+  },
+  "payload": {
+    "text": "export const example",
+    "channel": "assistant"
+  },
+  "providerExtension": {
+    "provider": "openrouter",
+    "rawType": "content_block_delta"
+  }
+}

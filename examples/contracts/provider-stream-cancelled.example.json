@@ -1,0 +1,24 @@
+{
+  "eventVersion": 1,
+  "id": "pse_01JEXAMPLECANCELLED",
+  "type": "cancelled",
+  "turnId": "turn_01JEXAMPLE",
+  "providerSessionId": "ps_01JEXAMPLE",
+  "sequence": 17,
+  "occurredAt": "2026-11-26T00:03:12Z",
+  "sensitivity": "internal",
+  "provenance": {
+    "source": "provider",
+    "sourceId": "openrouter",
+    "untrustedContent": true
+  },
+  "redaction": {
+    "state": "none",
+    "rulesApplied": []
+  },
+  "payload": {
+    "reason": "budget-hard-cap",
+    "finalState": "cancelled",
+    "partialOutputPreserved": true
+  }
+}

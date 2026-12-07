@@ -1,0 +1,16 @@
+[package]
+name = "godmode-types"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "canonical versioned contracts and shared wire types"
+
+[dependencies]
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+jsonschema.workspace = true

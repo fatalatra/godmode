@@ -1,0 +1,37 @@
+{
+  "eventVersion": 1,
+  "id": "evt_01JEXAMPLE",
+  "sequence": 42,
+  "type": "task.turn.completed",
+  "aggregateType": "turn",
+  "aggregateId": "turn_01JEXAMPLE",
+  "workspaceId": "ws_01JEXAMPLE",
+  "projectId": "prj_01JEXAMPLE",
+  "taskId": "task_01JEXAMPLE",
+  "workerId": "wrk_01JEXAMPLE",
+  "turnId": "turn_01JEXAMPLE",
+  "occurredAt": "2026-11-26T00:05:00Z",
+  "actor": {
+    "kind": "system",
+    "id": "godmode-core",
+    "displayName": "godmode core"
+  },
+  "causationId": "turn_01JEXAMPLE",
+  "correlationId": "task_01JEXAMPLE",
+  "payload": {
+    "turnId": "turn_01JEXAMPLE",
+    "status": "completed",
+    "evidenceRefs": [
+      "ev_01JEXAMPLEDIFF"
+    ]
+  },
+  "provenance": {
+    "source": "core",
+    "untrustedContent": false
+  },
+  "sensitivity": "internal",
+  "redaction": {
+    "state": "none",
+    "rulesApplied": []
+  }
+}

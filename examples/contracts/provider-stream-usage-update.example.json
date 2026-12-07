@@ -1,0 +1,38 @@
+{
+  "eventVersion": 1,
+  "id": "pse_01JEXAMPLEUSAGEUPDATE",
+  "type": "usage_update",
+  "turnId": "turn_01JEXAMPLE",
+  "providerSessionId": "ps_01JEXAMPLE",
+  "sequence": 10,
+  "occurredAt": "2026-11-26T00:03:12Z",
+  "sensitivity": "internal",
+  "provenance": {
+    "source": "provider",
+    "sourceId": "openrouter",
+    "untrustedContent": true
+  },
+  "redaction": {
+    "state": "none",
+    "rulesApplied": []
+  },
+  "payload": {
+    "usage": {
+      "source": "provider-reported",
+      "scope": "turn",
+      "tokens": {
+        "input": 1200,
+        "output": 300,
+        "total": 1500,
+        "cachedInput": 0
+      },
+      "cost": {
+        "costMicroUsd": 450,
+        "costStatus": "estimated",
+        "unit": "usd",
+        "basis": "provider-tokens-plus-pricebook-estimate",
+        "pricingVersion": "pricebook-2026-11"
+      }
+    }
+  }
+}

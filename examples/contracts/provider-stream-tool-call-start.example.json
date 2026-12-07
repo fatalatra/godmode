@@ -1,0 +1,27 @@
+{
+  "eventVersion": 1,
+  "id": "pse_01JEXAMPLETOOLCALLSTART",
+  "type": "tool_call_start",
+  "turnId": "turn_01JEXAMPLE",
+  "providerSessionId": "ps_01JEXAMPLE",
+  "sequence": 5,
+  "occurredAt": "2026-11-26T00:03:12Z",
+  "sensitivity": "internal",
+  "provenance": {
+    "source": "provider",
+    "sourceId": "openrouter",
+    "untrustedContent": true
+  },
+  "redaction": {
+    "state": "none",
+    "rulesApplied": []
+  },
+  "payload": {
+    "toolCallId": "call_01JEXAMPLE",
+    "toolName": "core.fs.read",
+    "display": {
+      "title": "Read file",
+      "detail": "Read src/main.ts"
+    }
+  }
+}

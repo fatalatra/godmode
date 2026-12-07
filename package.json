@@ -1,0 +1,19 @@
+{
+  "name": "godmode-local",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace apps/web run dev",
+    "build:web": "npm --workspace apps/web run build",
+    "typecheck:web": "npm --workspace apps/web run typecheck",
+    "test:web": "npm --workspace apps/web run test",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "pixelmatch": "7.0.0",
+    "pngjs": "7.0.0"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godmode.dev/schemas/evidence-reference/v1",
+  "title": "godmode evidence reference v1",
+  "description": "Reference to immutable or bulky evidence. Evidence payloads are stored outside high-frequency events.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "kind",
+    "createdAt",
+    "locator",
+    "provenance",
+    "sensitivity"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "diff",
+        "patch",
+        "log",
+        "check-output",
+        "screenshot",
+        "browser-dom",
+        "browser-network",
+        "artifact-analysis",
+        "transcript",
+        "manifest",
+        "memory",
+        "terminal-output",
+        "file",
+        "diagnostic",
+        "other"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "taskId": {
+      "type": "string"
+    },
+    "turnId": {
+      "type": "string"
+    },
+    "workerId": {
+      "type": "string"
+    },
+    "locator": {
+      "type": "object",
+      "required": [
+        "uri"
+      ],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "minLength": 1,
+          "description": "artifact://, file:// or internal locator URI. Raw secrets are forbidden in the URI."
+        },
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mediaType": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "source",
+        "untrustedContent"
+      ],
+      "properties": {
+        "source": {
+          "enum": [
+            "core",
+            "user",
+            "agent",
+            "worker",
+            "plugin",
+            "mcp",
+            "provider",
+            "target",
+            "system"
+          ]
+        },
+        "sourceId": {
+          "type": "string"
+        },
+        "untrustedContent": {
+          "type": "boolean"
+        },
+        "detail": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "sensitivity": {
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "secret-reference",
+        "untrusted-target"
+      ]
+    },
+    "redaction": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "none",
+            "redacted",
+            "truncated",
+            "unavailable"
+          ]
+        },
+        "rulesApplied": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "retention": {
+      "type": "object",
+      "properties": {
+        "class": {
+          "enum": [
+            "task-evidence",
+            "diagnostic",
+            "transient",
+            "pinned"
+          ]
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "usage_01JEXAMPLE",
+  "providerAccountId": "acct_01JEXAMPLE",
+  "providerSessionId": "ps_01JEXAMPLE",
+  "turnId": "turn_01JEXAMPLE",
+  "taskId": "task_01JEXAMPLE",
+  "workerId": "wrk_01JEXAMPLE",
+  "provider": "openrouter",
+  "model": "anthropic/claude-sonnet",
+  "attempt": 1,
+  "tokens": {
+    "input": 12000,
+    "output": 1800,
+    "cachedInput": 4000,
+    "reasoning": null
+  },
+  "costMicroUsd": 83000,
+  "costStatus": "estimated",
+  "pricingVersion": "pricing-2026-11-01",
+  "timing": {
+    "connectMs": 32,
+    "ttftMs": 184,
+    "totalMs": 9400,
+    "connectionReused": true
+  },
+  "status": "completed",
+  "failureClass": null,
+  "idempotencyKey": "turn:turn_01JEXAMPLE:attempt:1",
+  "createdAt": "2026-11-26T00:03:22Z"
+}

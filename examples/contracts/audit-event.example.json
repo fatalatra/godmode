@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "aud_01JEXAMPLE",
+  "sequence": 18,
+  "occurredAt": "2026-11-26T00:00:05Z",
+  "actor": {
+    "kind": "user",
+    "id": "user_local",
+    "displayName": "Local user"
+  },
+  "action": "capability.approve",
+  "target": {
+    "type": "capability-request",
+    "id": "capreq_01JEXAMPLE",
+    "display": "fs.write in task worktree"
+  },
+  "decision": "approved",
+  "reason": "User approved workspace-scoped write access for the bounded implementation task.",
+  "capability": {
+    "id": "fs.write",
+    "scope": {
+      "paths": [
+        "${worktree}/**"
+      ]
+    },
+    "approvalMode": "workspace",
+    "justification": "Modify files inside the task worktree only."
+  },
+  "approvalDecisionId": "apd_01JEXAMPLE",
+  "argumentDigestSha256": "3333333333333333333333333333333333333333333333333333333333333333",
+  "evidenceRefs": [],
+  "sensitivity": "internal",
+  "hashChain": {
+    "prevHash": "4444444444444444444444444444444444444444444444444444444444444444",
+    "entryHash": "5555555555555555555555555555555555555555555555555555555555555555"
+  }
+}

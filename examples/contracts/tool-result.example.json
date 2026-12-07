@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "kind": "result",
+  "invocationId": "inv_01JEXAMPLEWRITE",
+  "status": "completed",
+  "startedAt": "2026-11-26T00:00:00Z",
+  "finishedAt": "2026-11-26T00:00:01Z",
+  "output": {
+    "changed": true,
+    "evidenceRef": "ev_01JEXAMPLEDIFF",
+    "postSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "evidenceRefs": [
+    "ev_01JEXAMPLEDIFF"
+  ],
+  "truncated": false,
+  "sensitivity": "confidential"
+}

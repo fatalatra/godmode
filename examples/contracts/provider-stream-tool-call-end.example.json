@@ -1,0 +1,27 @@
+{
+  "eventVersion": 1,
+  "id": "pse_01JEXAMPLETOOLCALLEND",
+  "type": "tool_call_end",
+  "turnId": "turn_01JEXAMPLE",
+  "providerSessionId": "ps_01JEXAMPLE",
+  "sequence": 8,
+  "occurredAt": "2026-11-26T00:03:12Z",
+  "sensitivity": "untrusted-target",
+  "provenance": {
+    "source": "provider",
+    "sourceId": "openrouter",
+    "untrustedContent": true
+  },
+  "redaction": {
+    "state": "none",
+    "rulesApplied": []
+  },
+  "payload": {
+    "toolCallId": "call_01JEXAMPLE",
+    "status": "result",
+    "output": {
+      "summary": "read 42 lines"
+    },
+    "isError": false
+  }
+}

@@ -1,0 +1,36 @@
+# Rust
+/target/
+**/target/
+*.rs.bk
+
+# Node / frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# Tauri
+src-tauri/target/
+src-tauri/gen/
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Logs/temp
+*.log
+tmp/
+.tmp/
+
+# Local Orca coordination artifacts
+.orca-team/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key

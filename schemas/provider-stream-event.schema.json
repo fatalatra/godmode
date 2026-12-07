@@ -1,0 +1,1195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godmode.dev/schemas/provider-stream-event/v1",
+  "title": "godmode normalized provider stream event v1",
+  "description": "Strict normalized provider/runtime stream event. The outer type discriminates a closed payload variant; provider-specific extras belong only in providerExtension. Terminal truth is exactly completed, error or cancelled.",
+  "type": "object",
+  "required": [
+    "eventVersion",
+    "id",
+    "type",
+    "turnId",
+    "providerSessionId",
+    "sequence",
+    "occurredAt",
+    "payload",
+    "sensitivity",
+    "provenance"
+  ],
+  "properties": {
+    "eventVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "enum": [
+        "lifecycle",
+        "message_start",
+        "message_delta",
+        "message_end",
+        "tool_call_start",
+        "tool_call_delta",
+        "tool_call_end",
+        "reasoning_delta",
+        "usage_update",
+        "quota_update",
+        "rate_limit_update",
+        "provider_status",
+        "permission_request",
+        "warning",
+        "error",
+        "cancelled",
+        "completed"
+      ]
+    },
+    "turnId": {
+      "type": "string"
+    },
+    "providerSessionId": {
+      "type": "string"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "providerExtension": {
+      "type": "object",
+      "description": "Versioned provider-specific raw metadata. Consumers must not branch on undocumented raw payload shape."
+    },
+    "sensitivity": {
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "secret-reference",
+        "untrusted-target"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "source",
+        "untrustedContent"
+      ],
+      "properties": {
+        "source": {
+          "enum": [
+            "core",
+            "user",
+            "agent",
+            "worker",
+            "plugin",
+            "mcp",
+            "provider",
+            "target",
+            "system"
+          ]
+        },
+        "sourceId": {
+          "type": "string"
+        },
+        "untrustedContent": {
+          "type": "boolean"
+        },
+        "detail": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "redaction": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "state": {
+          "enum": [
+            "none",
+            "redacted",
+            "truncated",
+            "unavailable"
+          ]
+        },
+        "rulesApplied": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "lifecycle"
+        },
+        "payload": {
+          "$ref": "#/$defs/payloadLifecycle"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "message_start"
+        },
+        "payload": {
+          "$ref": "#/$defs/payloadMessageStart"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "message_delta"
+        },
+        "payload": {
+          "$ref": "#/$defs/payloadMessageDelta"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "message_end"
+        },
+        "payload": {
+          "$ref": "#/$defs/payloadMessageEnd"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "tool_call_start"
+        },
+        "payload": {
+          "$ref": "#/$defs/payloadToolCallStart"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "tool_call_delta"
+        },
+        "payload": {
+          "$ref": "#/$defs/payloadToolCallDelta"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "tool_call_end"
+        },
+        "payload": {
+          "$ref": "#/$defs/payloadToolCallEnd"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "reasoning_delta"
+        },
+        "payload": {
+          "$ref": "#/$defs/payloadReasoningDelta"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "usage_update"
+        },
+        "payload": {
+          "$ref": "#/$defs/payloadUsageUpdate"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "quota_update"
+        },
+        "payload": {
+          "$ref": "#/$defs/payloadQuotaUpdate"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "rate_limit_update"
+        },
+        "payload": {
+          "$ref": "#/$defs/payloadRateLimitUpdate"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "provider_status"
+        },
+        "payload": {
+          "$ref": "#/$defs/payloadProviderStatus"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "permission_request"
+        },
+        "payload": {
+          "$ref": "#/$defs/payloadPermissionRequest"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "warning"
+        },
+        "payload": {
+          "$ref": "#/$defs/payloadWarning"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "error"
+        },
+        "payload": {
+          "$ref": "#/$defs/payloadError"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "cancelled"
+        },
+        "payload": {
+          "$ref": "#/$defs/payloadCancelled"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "completed"
+        },
+        "payload": {
+          "$ref": "#/$defs/payloadCompleted"
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "tokenUsage": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "output": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "total": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cachedInput": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cacheWrite": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "reasoningOutput": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "actionUsage": {
+      "type": "object",
+      "properties": {
+        "requests": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "toolCalls": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "agentSteps": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "vmSeconds": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "cost": {
+      "type": "object",
+      "required": [
+        "costMicroUsd",
+        "costStatus",
+        "basis"
+      ],
+      "properties": {
+        "costMicroUsd": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "costStatus": {
+          "enum": [
+            "reported",
+            "estimated",
+            "unknown",
+            "subscription",
+            "quota"
+          ]
+        },
+        "unit": {
+          "enum": [
+            "usd",
+            "openrouter-credit",
+            "devin-acu",
+            "plan-credit",
+            "request",
+            "unknown-unit"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "provider-returned-exact-cost",
+            "provider-tokens-plus-pricebook-estimate",
+            "client-side-equivalent-estimate",
+            "subscription-or-plan-included",
+            "local-no-vendor-charge",
+            "unknown"
+          ]
+        },
+        "pricingVersion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "usage": {
+      "type": "object",
+      "required": [
+        "source",
+        "scope"
+      ],
+      "properties": {
+        "source": {
+          "enum": [
+            "provider-reported",
+            "runtime-reported",
+            "estimated",
+            "unknown"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "turn",
+            "session",
+            "account-window"
+          ]
+        },
+        "tokens": {
+          "$ref": "#/$defs/tokenUsage"
+        },
+        "actions": {
+          "$ref": "#/$defs/actionUsage"
+        },
+        "cost": {
+          "$ref": "#/$defs/cost"
+        }
+      },
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "tokens"
+          ]
+        },
+        {
+          "required": [
+            "actions"
+          ]
+        },
+        {
+          "required": [
+            "cost"
+          ]
+        }
+      ]
+    },
+    "quota": {
+      "type": "object",
+      "required": [
+        "unit",
+        "status"
+      ],
+      "properties": {
+        "unit": {
+          "enum": [
+            "token",
+            "request",
+            "plan-credit",
+            "openrouter-credit",
+            "devin-acu",
+            "unknown-unit"
+          ]
+        },
+        "status": {
+          "enum": [
+            "available",
+            "depleted",
+            "limited",
+            "unknown"
+          ]
+        },
+        "consumed": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "remaining": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "resetAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "window": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "code",
+        "kind",
+        "message",
+        "retryable"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "kind": {
+          "enum": [
+            "user",
+            "permission",
+            "provider",
+            "runtime",
+            "git",
+            "storage",
+            "index",
+            "plugin",
+            "orchestration",
+            "validation",
+            "internal"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "retryAfterMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "causedBy": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "capability": {
+      "type": "object",
+      "required": [
+        "id",
+        "scope"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(fs|process|terminal|network|secrets|browser|git|external|provider|mcp|artifact|event|settings|workspace|ui|memory)\\.[a-z0-9]+(\\.[a-z0-9]+)*$"
+        },
+        "scope": {
+          "type": "object",
+          "description": "Structured capability scope. Unknown keys may be preserved for forward compatibility but are unenforced and never narrow authority.",
+          "additionalProperties": true
+        },
+        "approvalMode": {
+          "enum": [
+            "not-required",
+            "install",
+            "once",
+            "session",
+            "workspace",
+            "user"
+          ]
+        },
+        "justification": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "display": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "payloadLifecycle": {
+      "type": "object",
+      "required": [
+        "state"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "started",
+            "heartbeat",
+            "interrupted",
+            "resumed",
+            "waiting-input"
+          ]
+        },
+        "detail": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "payloadMessageStart": {
+      "type": "object",
+      "required": [
+        "role"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "assistant",
+            "user",
+            "system",
+            "tool"
+          ]
+        },
+        "model": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "payloadMessageDelta": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "assistant",
+            "user",
+            "system",
+            "tool"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "payloadMessageEnd": {
+      "type": "object",
+      "required": [
+        "finishReason"
+      ],
+      "properties": {
+        "finishReason": {
+          "enum": [
+            "stop",
+            "length",
+            "tool-use",
+            "content-filter",
+            "unknown"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "payloadToolCallStart": {
+      "type": "object",
+      "required": [
+        "toolCallId",
+        "toolName"
+      ],
+      "properties": {
+        "toolCallId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "toolName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "display": {
+          "$ref": "#/$defs/display"
+        }
+      },
+      "additionalProperties": false
+    },
+    "payloadToolCallDelta": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "toolCallId",
+            "deltaKind",
+            "argumentsDelta"
+          ],
+          "properties": {
+            "toolCallId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "deltaKind": {
+              "const": "arguments"
+            },
+            "argumentsDelta": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "toolCallId",
+            "deltaKind",
+            "resultDelta"
+          ],
+          "properties": {
+            "toolCallId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "deltaKind": {
+              "const": "result"
+            },
+            "resultDelta": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "payloadToolCallEnd": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "toolCallId",
+            "status",
+            "arguments"
+          ],
+          "properties": {
+            "toolCallId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "const": "ready"
+            },
+            "arguments": true
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "toolCallId",
+            "status",
+            "output",
+            "isError"
+          ],
+          "properties": {
+            "toolCallId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "const": "result"
+            },
+            "output": true,
+            "isError": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "toolCallId",
+            "status",
+            "error",
+            "isError"
+          ],
+          "properties": {
+            "toolCallId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "const": "error"
+            },
+            "error": {
+              "$ref": "#/$defs/error"
+            },
+            "isError": {
+              "const": true
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "toolCallId",
+            "status",
+            "partialOutputPreserved"
+          ],
+          "properties": {
+            "toolCallId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "const": "cancelled"
+            },
+            "partialOutputPreserved": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "payloadReasoningDelta": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "visibility": {
+          "enum": [
+            "visible",
+            "summary-only",
+            "hidden"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "payloadUsageUpdate": {
+      "type": "object",
+      "required": [
+        "usage"
+      ],
+      "properties": {
+        "usage": {
+          "$ref": "#/$defs/usage"
+        }
+      },
+      "additionalProperties": false
+    },
+    "payloadQuotaUpdate": {
+      "type": "object",
+      "required": [
+        "quota"
+      ],
+      "properties": {
+        "quota": {
+          "$ref": "#/$defs/quota"
+        }
+      },
+      "additionalProperties": false
+    },
+    "payloadRateLimitUpdate": {
+      "type": "object",
+      "required": [
+        "status",
+        "scope"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "limited",
+            "cleared",
+            "unknown"
+          ]
+        },
+        "scope": {
+          "type": "string"
+        },
+        "retryAfterMs": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "resetAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "limit": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "payloadProviderStatus": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "healthy",
+            "degraded",
+            "offline",
+            "unauthorized",
+            "rate-limited",
+            "unknown"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "remediation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "payloadPermissionRequest": {
+      "type": "object",
+      "required": [
+        "requestId",
+        "operation",
+        "approvalPrompt",
+        "capabilityId",
+        "scopeSummary"
+      ],
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operation": {
+          "type": "string",
+          "description": "Display-only untrusted operation label; never authority."
+        },
+        "approvalPrompt": {
+          "type": "string",
+          "description": "Display-only untrusted prompt text; approval binds to capabilityId and scopeSummary."
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "capabilityId": {
+          "type": "string",
+          "pattern": "^(fs|process|terminal|network|secrets|browser|git|external|provider|mcp|artifact|event|settings|workspace|ui|memory)\\.[a-z0-9]+(\\.[a-z0-9]+)*$"
+        },
+        "scopeSummary": {
+          "type": "object",
+          "description": "Structured summary of the requested authority. Approval UX must render this rather than trusting prompt text.",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "payloadWarning": {
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "message": {
+          "type": "string"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "payloadError": {
+      "type": "object",
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/error"
+        }
+      },
+      "additionalProperties": false
+    },
+    "payloadCancelled": {
+      "type": "object",
+      "required": [
+        "reason",
+        "finalState",
+        "partialOutputPreserved"
+      ],
+      "properties": {
+        "reason": {
+          "enum": [
+            "user-cancel",
+            "budget-hard-cap",
+            "timeout",
+            "shutdown",
+            "provider-error",
+            "unknown"
+          ]
+        },
+        "finalState": {
+          "const": "cancelled"
+        },
+        "partialOutputPreserved": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "payloadCompleted": {
+      "type": "object",
+      "required": [
+        "finishReason"
+      ],
+      "properties": {
+        "finishReason": {
+          "enum": [
+            "stop",
+            "length",
+            "tool-use",
+            "content-filter",
+            "unknown"
+          ]
+        },
+        "usage": {
+          "$ref": "#/$defs/usage"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

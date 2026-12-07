@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "ev_01JEXAMPLEDIFF",
+  "kind": "diff",
+  "title": "Task diff after contract validation change",
+  "createdAt": "2026-11-26T00:04:00Z",
+  "taskId": "task_01JEXAMPLE",
+  "turnId": "turn_01JEXAMPLE",
+  "workerId": "wrk_01JEXAMPLE",
+  "locator": {
+    "uri": "artifact://local/ev_01JEXAMPLEDIFF",
+    "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "sizeBytes": 18342,
+    "mediaType": "text/x-diff"
+  },
+  "provenance": {
+    "source": "worker",
+    "sourceId": "wrk_01JEXAMPLE",
+    "untrustedContent": false
+  },
+  "sensitivity": "confidential",
+  "redaction": {
+    "state": "redacted",
+    "rulesApplied": [
+      "secret-values-v1"
+    ]
+  },
+  "retention": {
+    "class": "task-evidence"
+  }
+}

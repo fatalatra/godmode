@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "kind": "invocation",
+  "invocationId": "inv_01JEXAMPLEWRITE",
+  "tool": {
+    "id": "core.fs.write.replace",
+    "version": 1
+  },
+  "actor": {
+    "kind": "agent",
+    "id": "agent_implementer_v1",
+    "displayName": "Implementer"
+  },
+  "context": {
+    "projectId": "prj_01JEXAMPLE",
+    "taskId": "task_01JEXAMPLE",
+    "workerId": "wrk_01JEXAMPLE"
+  },
+  "input": {
+    "path": "src/example.ts",
+    "content": "export const example = true;\n",
+    "baseSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "createParents": false
+  },
+  "idempotencyKey": "task_01JEXAMPLE:write:src/example.ts:1",
+  "timeoutMs": 10000,
+  "approvalDecisionId": "apd_01JEXAMPLE",
+  "requestedAt": "2026-11-26T00:00:00Z"
+}

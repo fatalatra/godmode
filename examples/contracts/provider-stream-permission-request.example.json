@@ -1,0 +1,31 @@
+{
+  "eventVersion": 1,
+  "id": "pse_01JEXAMPLEPERMISSIONREQUEST",
+  "type": "permission_request",
+  "turnId": "turn_01JEXAMPLE",
+  "providerSessionId": "ps_01JEXAMPLE",
+  "sequence": 14,
+  "occurredAt": "2026-11-26T00:03:12Z",
+  "sensitivity": "internal",
+  "provenance": {
+    "source": "provider",
+    "sourceId": "openrouter",
+    "untrustedContent": true
+  },
+  "redaction": {
+    "state": "none",
+    "rulesApplied": []
+  },
+  "payload": {
+    "requestId": "perm_01JEXAMPLE",
+    "operation": "write file in task worktree",
+    "approvalPrompt": "Allow the agent runtime to write files inside the approved task worktree?",
+    "timeoutMs": 120000,
+    "capabilityId": "fs.write",
+    "scopeSummary": {
+      "paths": [
+        "${worktree}/**"
+      ]
+    }
+  }
+}

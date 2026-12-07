@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "kind": "request",
+  "id": "capreq_01JEXAMPLE",
+  "subject": {
+    "kind": "agent",
+    "id": "agent_implementer_v1",
+    "displayName": "Implementer"
+  },
+  "capability": {
+    "id": "fs.write",
+    "scope": {
+      "paths": [
+        "${worktree}/**"
+      ]
+    },
+    "approvalMode": "workspace",
+    "justification": "Modify files inside the task worktree only."
+  },
+  "requestedBy": {
+    "kind": "agent",
+    "id": "agent_implementer_v1",
+    "displayName": "Implementer"
+  },
+  "requestedAt": "2026-11-26T00:00:00Z",
+  "status": "requested",
+  "workspaceId": "ws_01JEXAMPLE",
+  "taskId": "task_01JEXAMPLE"
+}

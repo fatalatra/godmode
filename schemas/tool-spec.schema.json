@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godmode.dev/schemas/tool-spec/v1",
+  "title": "godmode tool specification v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "title",
+    "description",
+    "executor",
+    "inputSchema",
+    "outputSchema",
+    "capabilities",
+    "risk",
+    "sideEffects",
+    "timeoutMs",
+    "cancellation",
+    "evidence",
+    "streaming"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(core|plugin|mcp|adapter|user)\\.[a-z0-9][a-z0-9.-]*\\.[a-z0-9][a-z0-9.-]*$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "executor": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "core",
+            "plugin",
+            "mcp",
+            "adapter",
+            "user"
+          ]
+        },
+        "ownerId": {
+          "type": "string"
+        },
+        "lane": {
+          "enum": [
+            "rust-core",
+            "declarative",
+            "sandboxed-ui",
+            "wasm-worker",
+            "native-helper",
+            "external-process"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "inputSchema": {
+      "type": "object"
+    },
+    "outputSchema": {
+      "type": "object"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "scope"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(fs|process|terminal|network|secrets|browser|git|external|provider|mcp|artifact|event|settings|workspace|ui|memory)\\.[a-z0-9]+(\\.[a-z0-9]+)*$"
+          },
+          "scope": {
+            "type": "object",
+            "description": "Structured capability scope. Standard keys are arrays even when empty or singleton. Unknown keys may be preserved for forward compatibility but are not enforced in P0 and never narrow authority.",
+            "properties": {
+              "paths": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "hosts": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "commands": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "secretRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^secret://godmode/"
+                }
+              },
+              "keys": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "accounts": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "tools": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "events": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "panels": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "repositories": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "profiles": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": true
+          },
+          "approvalMode": {
+            "enum": [
+              "not-required",
+              "install",
+              "once",
+              "session",
+              "workspace",
+              "user"
+            ],
+            "description": "Requested approval persistence/interaction mode. This is a request only: effective authority is the stricter of this declaration and user/workspace/project policy; omission means policy decides."
+          },
+          "justification": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "risk": {
+      "enum": [
+        "read",
+        "write",
+        "external",
+        "destructive",
+        "credential"
+      ]
+    },
+    "sideEffects": {
+      "type": "array",
+      "description": "Always an array. Empty array means no externally visible side effect.",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "workspace",
+          "git",
+          "process",
+          "network",
+          "external-service",
+          "credential",
+          "browser",
+          "artifact"
+        ]
+      }
+    },
+    "approvalMode": {
+      "enum": [
+        "not-required",
+        "install",
+        "once",
+        "session",
+        "workspace",
+        "user"
+      ],
+      "description": "Requested approval persistence/interaction mode. This is a request only: effective authority is the stricter of this declaration and user/workspace/project policy; omission means policy decides."
+    },
+    "timeoutMs": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "cancellation": {
+      "type": "object",
+      "required": [
+        "cancellable"
+      ],
+      "properties": {
+        "cancellable": {
+          "type": "boolean"
+        },
+        "graceMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "partialOutput": {
+          "enum": [
+            "preserved",
+            "discarded",
+            "not-applicable"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "diff",
+          "file-hash",
+          "stdout",
+          "stderr",
+          "exit-code",
+          "screenshot",
+          "network",
+          "artifact-hash",
+          "structured-record",
+          "audit"
+        ]
+      }
+    },
+    "streaming": {
+      "type": "object",
+      "required": [
+        "supported"
+      ],
+      "properties": {
+        "supported": {
+          "type": "boolean"
+        },
+        "progressEvents": {
+          "type": "boolean"
+        },
+        "outputEvents": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

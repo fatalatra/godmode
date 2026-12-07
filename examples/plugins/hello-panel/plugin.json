@@ -1,0 +1,130 @@
+{
+  "$schema": "https://godmode.dev/schemas/plugin-manifest/v1",
+  "manifestVersion": 1,
+  "id": "dev.godmode.hello-panel",
+  "name": "Hello Panel",
+  "version": "0.1.0",
+  "publisher": "godmode-examples",
+  "license": "MIT",
+  "description": "Local-development example that contributes one sandboxed inspector panel, one command and typed settings.",
+  "categories": [
+    "example",
+    "ui"
+  ],
+  "icon": "assets/icon.svg",
+  "engines": {
+    "godmode": "^0.1.0"
+  },
+  "entrypoints": {
+    "ui": {
+      "path": "dist/panel.js",
+      "lane": "sandboxed-ui",
+      "sha256": "eabf80f39b873333904bb8a3e3120734e5d45c4f5d3e97057dc6489f60f05850"
+    }
+  },
+  "activation": {
+    "events": [
+      "onCommand:dev.godmode.hello-panel.open"
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "ui.panel.render",
+      "scope": {
+        "panels": [
+          "dev.godmode.hello-panel.helloPanel"
+        ]
+      },
+      "approvalMode": "install",
+      "justification": "Render the declared example panel in an isolated inspector surface."
+    },
+    {
+      "id": "settings.read",
+      "scope": {
+        "keys": [
+          "dev.godmode.hello-panel.*"
+        ]
+      },
+      "approvalMode": "install",
+      "justification": "Read the example panel's own typed settings."
+    },
+    {
+      "id": "workspace.metadata.read",
+      "scope": {
+        "fields": [
+          "project.name"
+        ]
+      },
+      "approvalMode": "install",
+      "justification": "Optionally display the current project name."
+    }
+  ],
+  "contributes": {
+    "panels": [
+      {
+        "id": "dev.godmode.hello-panel.helloPanel",
+        "title": "Hello",
+        "location": "inspector",
+        "icon": "assets/icon.svg",
+        "entrypoint": "dist/panel.js",
+        "defaultVisible": false,
+        "p0Supported": true
+      }
+    ],
+    "commands": [
+      {
+        "id": "dev.godmode.hello-panel.open",
+        "title": "Hello Panel: Open",
+        "category": "Examples",
+        "keybinding": null,
+        "when": "workspace.open == true",
+        "arguments": []
+      }
+    ],
+    "editors": [],
+    "themes": [],
+    "tools": [],
+    "hooks": [],
+    "workers": [],
+    "skills": [],
+    "settings": {
+      "scopes": [
+        "user",
+        "project"
+      ],
+      "properties": {
+        "dev.godmode.hello-panel.greeting": {
+          "type": "string",
+          "default": "Hello from godmode",
+          "markdownDescription": "Greeting displayed by the example panel."
+        },
+        "dev.godmode.hello-panel.showWorkspaceName": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Whether the panel may display project metadata."
+        }
+      }
+    }
+  },
+  "trust": {
+    "source": "local-dev",
+    "signature": {
+      "required": false,
+      "keyId": null
+    },
+    "approvalPrompt": "Local example plugin. It renders one isolated inspector panel, reads its own settings and may read project metadata."
+  },
+  "package": {
+    "format": "directory",
+    "files": [
+      {
+        "path": "assets/icon.svg",
+        "sha256": "539a986315e4c8c4520093ed2f6fe2608cd4b102bcf5d51e4969fadc616f82f9"
+      },
+      {
+        "path": "dist/panel.js",
+        "sha256": "eabf80f39b873333904bb8a3e3120734e5d45c4f5d3e97057dc6489f60f05850"
+      }
+    ]
+  }
+}

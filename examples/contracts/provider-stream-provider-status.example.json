@@ -1,0 +1,27 @@
+{
+  "eventVersion": 1,
+  "id": "pse_01JEXAMPLEPROVIDERSTATUS",
+  "type": "provider_status",
+  "turnId": "turn_01JEXAMPLE",
+  "providerSessionId": "ps_01JEXAMPLE",
+  "sequence": 13,
+  "occurredAt": "2026-11-26T00:03:12Z",
+  "sensitivity": "internal",
+  "provenance": {
+    "source": "provider",
+    "sourceId": "openrouter",
+    "untrustedContent": true
+  },
+  "redaction": {
+    "state": "none",
+    "rulesApplied": []
+  },
+  "payload": {
+    "status": "degraded",
+    "message": "Elevated latency from provider health probe.",
+    "remediation": [
+      "wait",
+      "switch model"
+    ]
+  }
+}

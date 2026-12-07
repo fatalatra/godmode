@@ -1,0 +1,32 @@
+{
+  "eventVersion": 1,
+  "id": "pse_01JEXAMPLEERROR",
+  "type": "error",
+  "turnId": "turn_01JEXAMPLE",
+  "providerSessionId": "ps_01JEXAMPLE",
+  "sequence": 16,
+  "occurredAt": "2026-11-26T00:03:12Z",
+  "sensitivity": "internal",
+  "provenance": {
+    "source": "provider",
+    "sourceId": "openrouter",
+    "untrustedContent": true
+  },
+  "redaction": {
+    "state": "none",
+    "rulesApplied": []
+  },
+  "payload": {
+    "error": {
+      "code": "rate-limited",
+      "kind": "provider",
+      "message": "Provider rate limit reached; retry after the quoted window.",
+      "retryable": true,
+      "retryAfterMs": 1200,
+      "evidenceRefs": [],
+      "causedBy": [
+        "provider.response"
+      ]
+    }
+  }
+}

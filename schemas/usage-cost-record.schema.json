@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godmode.dev/schemas/usage-cost-record/v1",
+  "title": "godmode usage and cost record v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "provider",
+    "model",
+    "attempt",
+    "costMicroUsd",
+    "costStatus",
+    "status",
+    "idempotencyKey",
+    "createdAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "providerAccountId": {
+      "type": "string"
+    },
+    "providerSessionId": {
+      "type": "string"
+    },
+    "turnId": {
+      "type": "string"
+    },
+    "taskId": {
+      "type": "string"
+    },
+    "workerId": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "tokens": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "output": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cachedInput": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "reasoning": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "costMicroUsd": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "costStatus": {
+      "enum": [
+        "reported",
+        "estimated",
+        "unknown",
+        "subscription",
+        "quota"
+      ]
+    },
+    "quota": {
+      "type": "object",
+      "properties": {
+        "unit": {
+          "type": "string"
+        },
+        "consumed": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "remaining": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "pricingVersion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "timing": {
+      "type": "object",
+      "properties": {
+        "connectMs": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "ttftMs": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "totalMs": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "connectionReused": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "failureClass": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "costStatus": {
+            "enum": [
+              "reported",
+              "estimated"
+            ]
+          }
+        },
+        "required": [
+          "costStatus"
+        ]
+      },
+      "then": {
+        "properties": {
+          "costMicroUsd": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "costStatus": {
+            "enum": [
+              "unknown",
+              "subscription",
+              "quota"
+            ]
+          }
+        },
+        "required": [
+          "costStatus"
+        ]
+      },
+      "then": {
+        "properties": {
+          "costMicroUsd": {
+            "const": null
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "costStatus": {
+            "const": "reported"
+          },
+          "costMicroUsd": {
+            "const": 0
+          }
+        },
+        "required": [
+          "costStatus",
+          "costMicroUsd"
+        ]
+      },
+      "then": {
+        "properties": {
+          "pricingVersion": {
+            "const": "local-no-vendor-charge/v1"
+          }
+        },
+        "required": [
+          "pricingVersion"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,450 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godmode.dev/schemas/plugin-manifest/v1",
+  "title": "godmode plugin manifest v1",
+  "type": "object",
+  "required": [
+    "manifestVersion",
+    "id",
+    "name",
+    "version",
+    "publisher",
+    "license",
+    "engines",
+    "entrypoints",
+    "capabilities",
+    "contributes",
+    "package"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "manifestVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "icon": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$"
+    },
+    "homepage": {
+      "type": "string"
+    },
+    "engines": {
+      "type": "object",
+      "required": [
+        "godmode"
+      ],
+      "properties": {
+        "godmode": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "entrypoints": {
+      "type": "object",
+      "properties": {
+        "ui": {
+          "type": "object",
+          "required": [
+            "path",
+            "lane",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$"
+            },
+            "lane": {
+              "enum": [
+                "declarative",
+                "sandboxed-ui",
+                "wasm-worker",
+                "native-helper",
+                "in-process-rust"
+              ]
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "worker": {
+          "type": "object",
+          "required": [
+            "path",
+            "lane",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$"
+            },
+            "lane": {
+              "enum": [
+                "declarative",
+                "sandboxed-ui",
+                "wasm-worker",
+                "native-helper",
+                "in-process-rust"
+              ]
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "activation": {
+      "type": "object",
+      "properties": {
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "scope"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(fs|process|terminal|network|secrets|browser|git|external|provider|mcp|artifact|event|settings|workspace|ui|memory)\\.[a-z0-9]+(\\.[a-z0-9]+)*$"
+          },
+          "scope": {
+            "type": "object",
+            "description": "Structured capability scope. Standard keys are arrays even when empty or singleton. Unknown keys may be preserved for forward compatibility but are not enforced in P0 and never narrow authority.",
+            "properties": {
+              "paths": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "hosts": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "commands": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "secretRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^secret://godmode/"
+                }
+              },
+              "keys": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "accounts": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "tools": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "events": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "panels": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "repositories": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "profiles": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": true
+          },
+          "approvalMode": {
+            "enum": [
+              "not-required",
+              "install",
+              "once",
+              "session",
+              "workspace",
+              "user"
+            ],
+            "description": "Requested approval persistence/interaction mode. This is a request only: effective authority is the stricter of this declaration and user/workspace/project policy; omission means policy decides."
+          },
+          "justification": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "contributes": {
+      "type": "object",
+      "properties": {
+        "panels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title",
+              "location"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "location": {
+                "enum": [
+                  "navigator",
+                  "inspector",
+                  "bottom-console",
+                  "main-tab",
+                  "modal"
+                ]
+              },
+              "icon": {
+                "type": "string",
+                "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$"
+              },
+              "entrypoint": {
+                "type": "string",
+                "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$"
+              },
+              "defaultVisible": {
+                "type": "boolean"
+              },
+              "p0Supported": {
+                "type": "boolean",
+                "description": "True only for inspector/bottom-console declarative or sandboxed panels in P0."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "keybinding": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "when": {
+                "type": "string"
+              },
+              "arguments": {
+                "type": "array"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "editors": {
+          "type": "array"
+        },
+        "themes": {
+          "type": "array"
+        },
+        "tools": {
+          "type": "array"
+        },
+        "hooks": {
+          "type": "array"
+        },
+        "workers": {
+          "type": "array"
+        },
+        "skills": {
+          "type": "array"
+        },
+        "settings": {
+          "type": "object",
+          "required": [
+            "scopes",
+            "properties"
+          ],
+          "properties": {
+            "scopes": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "user",
+                  "project"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "properties": {
+              "type": "object"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "trust": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "enum": [
+            "built-in",
+            "local-dev",
+            "unsigned-package",
+            "signed-package",
+            "private-team"
+          ]
+        },
+        "signature": {
+          "type": "object"
+        },
+        "approvalPrompt": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "package": {
+      "type": "object",
+      "required": [
+        "format",
+        "files"
+      ],
+      "properties": {
+        "format": {
+          "enum": [
+            "directory",
+            "gmpkg"
+          ]
+        },
+        "files": {
+          "type": "array",
+          "description": "Hashes for package files other than plugin.json. The installer hashes plugin.json separately because embedding its own hash would be self-referential.",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "privateMetadata": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

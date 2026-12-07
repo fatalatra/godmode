@@ -1,0 +1,9 @@
+[package]
+name = "godmode-memory"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "durable memory, recall and compaction seat"
+
+[dependencies]
+godmode-types.workspace = true
